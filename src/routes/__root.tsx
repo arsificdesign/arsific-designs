@@ -9,6 +9,9 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { MotionConfig } from "framer-motion";
+import { luxuryEase } from "@/lib/motion";
+import migra from "@/assets/migra-extralight.otf.asset.json";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -100,8 +103,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Gloock&family=Pinyon+Script&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap",
       },
+      { rel: "preload", href: migra.url, as: "font", type: "font/otf", crossOrigin: "anonymous" },
     ],
   }),
   shellComponent: RootShell,
@@ -130,9 +134,11 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Navbar />
-      <Outlet />
-      <Footer />
+      <MotionConfig reducedMotion="user" transition={{ ease: luxuryEase, duration: 0.6 }}>
+        <Navbar />
+        <Outlet />
+        <Footer />
+      </MotionConfig>
     </QueryClientProvider>
   );
 }

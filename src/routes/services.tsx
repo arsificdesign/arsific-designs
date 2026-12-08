@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { OurServices } from "@/components/site/OurServices";
 import { Reveal } from "@/components/site/Reveal";
+import { MaskedHeading } from "@/components/site/MaskedHeading";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
@@ -57,24 +58,24 @@ function Services() {
     <main>
       <OurServices />
       {sections.map((s) => (
-        <section key={s.id} id={s.id} className={`scroll-mt-14 px-6 py-20 ${s.bg}`}>
-          <Reveal className="mx-auto max-w-2xl text-center text-olive">
-            <h2 className="font-serif text-5xl sm:text-6xl">{s.title}</h2>
+        <section key={s.id} id={s.id} className={`service-detail scroll-mt-14 ${s.bg}`}>
+          <div className="service-detail-inner mx-auto text-center text-olive">
+            <MaskedHeading lines={[s.title]} className="section-title" />
             <p className="mx-auto mt-4 max-w-sm text-sm">{s.subtitle}</p>
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px] font-medium tracking-[0.15em] text-olive-mid sm:gap-x-10">
+            <Reveal className="service-tags flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px] font-medium text-olive-mid sm:gap-x-10">
               {s.tags.map((t, i) => (
                 <span key={t} className="flex items-center gap-4 sm:gap-10">
                   {i > 0 && <span className="text-olive-muted">|</span>}
                   {t}
                 </span>
               ))}
-            </div>
-            <div className="mt-10 space-y-5 text-left text-sm leading-relaxed">
+            </Reveal>
+            <Reveal delay={0.1} className="service-body space-y-5 text-left text-sm leading-relaxed">
               {s.body.map((p) => (
                 <p key={p.slice(0, 20)}>{p}</p>
               ))}
-            </div>
-          </Reveal>
+            </Reveal>
+          </div>
         </section>
       ))}
     </main>

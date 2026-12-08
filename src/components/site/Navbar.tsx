@@ -3,12 +3,12 @@ import { Logo } from "./Logo";
 
 const smooth = { behavior: "smooth", block: "start" } as const;
 const linkCls =
-  "text-[11px] font-medium tracking-[0.2em] text-cream/90 transition-colors hover:text-chartreuse sm:text-xs";
+  "text-[10px] font-medium text-cream/90 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-chartreuse sm:text-xs";
 
 export function Navbar() {
   return (
     <header className="sticky top-0 z-40 bg-olive/95 backdrop-blur-sm">
-      <nav className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-8">
+      <nav className="site-nav mx-auto flex items-center justify-between gap-3">
         <Link to="/" hash="top" hashScrollIntoView={smooth} aria-label="Arsific home" className="text-2xl sm:text-3xl">
           <Logo />
         </Link>
