@@ -118,7 +118,7 @@ function About() {
         </Reveal>
         <motion.div style={{ y: textY }}>
           <MaskedHeading lines={["About Me"]} className="section-title text-olive" />
-          <Reveal delay={0.12} className="about-copy space-y-4 text-sm leading-relaxed text-foreground">
+          <Reveal delay={0.12} className="about-copy space-y-4 text-sm leading-relaxed text-olive">
             <p>
               Hey there! I’m Aarush S Garg, a CA Intermediate student with a serious passion for visual design. Over the last couple of years, I’ve spent my free time obsessing over digital graphics—crafting clean, eye-catching websites flyers, cool event invites, and sharp, professional slide decks with a lot of love and attention to detail.
             </p>

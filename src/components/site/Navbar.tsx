@@ -3,7 +3,7 @@ import { Logo } from "./Logo";
 
 const smooth = { behavior: "smooth", block: "start" } as const;
 const linkCls =
-  "text-[10px] font-medium text-cream/90 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-chartreuse sm:text-xs";
+  "text-[10px] font-medium tracking-[0.05em] text-cream/90 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-chartreuse sm:text-xs";
 
 export function Navbar() {
   return (
