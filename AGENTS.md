@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Site chrome (Navbar, Footer) lives in src/components/site and renders in __root.tsx; nav uses <Link hash> to / anchors (top, gallery, contact) so it works from any page.
+- Brand colors are tokens in src/styles.css (olive, chartreuse, blush, cream, pale...); never hard-code hex in components.
