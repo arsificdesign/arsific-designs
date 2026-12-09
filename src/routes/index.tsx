@@ -57,7 +57,7 @@ function Hero() {
   const scale = useTransform(scrollYProgress, [0, 1], reduced ? [1, 1] : [1, 1.06]);
 
   return (
-    <section ref={ref} id="top" className="hero-section relative flex scroll-mt-14 items-center justify-center overflow-hidden bg-olive">
+    <section ref={ref} id="top" className="hero-section relative flex scroll-mt-[76px] items-center justify-center overflow-hidden bg-olive">
       <motion.div
         className="absolute inset-0 origin-top"
         style={{ y, scale }}
@@ -71,7 +71,7 @@ function Hero() {
           transition={{ duration: reduced ? 0 : 1.4, ease: luxuryEase }}
           className="h-full w-full max-w-none object-cover"
         />
-        <div className="absolute inset-0 bg-olive/25" />
+        
       </motion.div>
       <div className="relative px-6 text-center">
         <MaskedHeading as="h1" lines={["Arsific Designs"]} load className="hero-title text-primary-foreground" />
@@ -110,7 +110,7 @@ function About() {
   const textY = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [-6, 6]);
   return (
     <section ref={ref} className="about-section bg-chartreuse">
-      <div className="about-layout mx-auto grid items-start">
+      <div className="about-layout mx-auto grid items-center">
         <Reveal className="about-portrait">
           <motion.div style={{ y: portraitY }} className="aspect-[4/5] w-full overflow-hidden bg-background">
             <img src={portrait.url} alt="Portrait of Aarush S Garg" loading="lazy" className="h-full w-full object-cover" />
@@ -118,7 +118,7 @@ function About() {
         </Reveal>
         <motion.div style={{ y: textY }}>
           <MaskedHeading lines={["About Me"]} className="section-title text-olive" />
-          <Reveal delay={0.12} className="about-copy space-y-4 text-sm leading-relaxed text-olive">
+          <Reveal delay={0.12} className="about-copy space-y-4 text-base leading-relaxed text-olive">
             <p>
               Hey there! I’m Aarush S Garg, a CA Intermediate student with a serious passion for visual design. Over the last couple of years, I’ve spent my free time obsessing over digital graphics—crafting clean, eye-catching websites flyers, cool event invites, and sharp, professional slide decks with a lot of love and attention to detail.
             </p>
@@ -155,7 +155,7 @@ function Gallery() {
   }, [open]);
 
   return (
-    <section id="gallery" className="gallery-section scroll-mt-14 bg-blush">
+    <section id="gallery" className="gallery-section scroll-mt-[76px] bg-blush">
       <MaskedHeading lines={["The Gallery"]} className="section-title text-center text-olive" />
       <div className="gallery-grid mx-auto grid grid-cols-2 sm:grid-cols-6" onPointerLeave={() => setHovered(null)}>
         {gallery.map((g, i) => (
@@ -235,11 +235,11 @@ function Contact() {
   };
 
   return (
-    <section id="contact" className="contact-section scroll-mt-14 bg-olive px-6 text-center">
-        <MaskedHeading lines={["Design is better", "when it shines"]} className="contact-title text-cream" />
+    <section id="contact" className="contact-section scroll-mt-[76px] bg-olive px-6 text-center">
+        <MaskedHeading lines={["Design is better", "when it shines"]} className="contact-title text-khaki" />
       <Reveal delay={0.1}>
-        <p className="mt-6 text-sm text-cream">Let’s collaborate to bring your brand vision to life</p>
-        <form onSubmit={submit} noValidate className="mx-auto mt-6 flex max-w-md flex-col items-center gap-3 sm:flex-row">
+        <p className="mt-6 text-base text-khaki">Let’s collaborate to bring your brand vision to life</p>
+        <form onSubmit={submit} noValidate className="mx-auto mt-6 flex max-w-sm flex-col items-center gap-3 sm:flex-row">
           <input
             aria-label="Share your thoughts"
             value={msg}

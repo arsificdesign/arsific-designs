@@ -17,7 +17,7 @@ export function OurServices() {
   return (
     <section className="services-overview bg-cream text-center">
       <MaskedHeading lines={["Our Services"]} className="section-title text-olive" />
-      <p className="mt-4 text-sm text-olive">Art crafted with care, right down to the last pixel</p>
+      <p className="mt-4 text-base text-olive">Art crafted with care, right down to the last pixel</p>
       <div className="service-grid mx-auto grid sm:grid-cols-3">
         {cards.map((c, i) => (
           <motion.div
@@ -45,7 +45,7 @@ export function OurServices() {
               </div>
               <div className="service-card-copy">
                 <h3 className="font-serif text-2xl text-cream">{c.title}</h3>
-                <p className="mt-1 text-xs leading-relaxed text-chartreuse">{c.text}</p>
+                <p className="mt-1 text-base leading-relaxed text-khaki">{c.text}</p>
               </div>
             </Link>
           </motion.div>

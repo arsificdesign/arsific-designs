@@ -198,15 +198,15 @@
 html { scroll-behavior: smooth; }
 body { font-family: var(--font-sans); }
 .font-serif { font-weight: 200; }
-.site-nav { width: 93%; max-width: 1440px; height: 56px; }
+.site-nav { width: 93%; max-width: 1440px; height: 76px; }
 .site-footer { width: 82%; max-width: 1280px; padding-block: 22px; }
-.hero-section { height: calc(100vh - 56px); height: calc(100dvh - 56px); min-height: 340px; }
+.hero-section { height: calc(100vh - 76px); height: calc(100dvh - 76px); min-height: 340px; }
 .hero-title { font-size: 128px; line-height: 1.08; }
 .section-title { font-size: 72px; line-height: 1.12; }
 .services-overview { padding-block: clamp(48px, 5.2vw, 80px) clamp(48px, 4.5vw, 72px); }
 .service-grid { width: 79%; max-width: 1000px; gap: 6.3%; margin-top: clamp(32px, 4.5vw, 64px); }
 .service-card-copy { padding: 12px 20px 18px; min-height: 104px; }
-.about-section { padding-block: clamp(48px, 10.8vw, 140px); }
+.about-section { padding-block: clamp(48px, 7vw, 96px); }
 .about-layout { width: 89%; max-width: 1280px; grid-template-columns: 30.8% minmax(0, 1fr); gap: 5%; }
 .about-copy { margin-top: 32px; }
 .gallery-section { padding-block: clamp(48px, 4.5vw, 72px); }
@@ -225,11 +225,11 @@ body { font-family: var(--font-sans); }
   .service-card-copy { padding-inline: 16px; }
 }
 @media (max-width: 639px) {
-  .site-nav { width: 92%; height: 56px; }
+  .site-nav { width: 92%; height: 76px; }
   .hero-title { font-size: 48px; }
   .section-title { font-size: 44px; }
   .contact-title { font-size: 48px; }
-  .hero-section { height: calc(100dvh - 56px); min-height: 0; }
+  .hero-section { height: calc(100dvh - 76px); min-height: 0; }
   .service-grid { width: 82%; max-width: 340px; gap: 28px; }
   .service-card-copy { min-height: 0; padding: 16px 20px 20px; }
   .about-layout { width: 86%; grid-template-columns: minmax(0, 1fr); gap: 36px; }
