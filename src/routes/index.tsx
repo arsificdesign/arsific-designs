@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { useEffect, useRef, useState, type FormEvent, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { X } from "lucide-react";
 import hero from "@/assets/hero_paint.jpg.asset.json";
 import portrait from "@/assets/about_portrait.png.asset.json";
@@ -76,25 +76,22 @@ function Hero() {
       <div className="relative px-6 text-center">
         <MaskedHeading as="h1" lines={["Arsific Designs"]} load className="hero-title text-primary-foreground" />
         <motion.div initial={{ opacity: reduced ? 1 : 0, y: reduced ? 0 : 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduced ? 0 : 0.65, duration: 0.8, ease: luxuryEase }}>
-          <MagneticExplore />
+          <ExploreButton />
         </motion.div>
       </div>
     </section>
   );
 }
 
-function MagneticExplore() {
+function ExploreButton() {
   const reduced = useReducedMotion();
-  const [pull, setPull] = useState({ x: 0, y: 0 });
-  const move = (event: PointerEvent<HTMLSpanElement>) => {
-    if (reduced || event.pointerType !== "mouse") return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    setPull({ x: (event.clientX - rect.left - rect.width / 2) * 0.08, y: (event.clientY - rect.top - rect.height / 2) * 0.12 });
-  };
   return (
-    <motion.span className="mt-6 inline-block sm:mt-8" onPointerMove={move} onPointerLeave={() => setPull({ x: 0, y: 0 })}
-      animate={pull} whileHover={{ scale: reduced ? 1 : 1.03, opacity: 0.92, filter: "brightness(1.06)" }}
-      whileTap={{ scale: reduced ? 1 : 0.99 }} transition={{ duration: 0.5, ease: luxuryEase }}>
+    <motion.span
+      className="mt-6 inline-block sm:mt-8"
+      whileHover={{ scale: reduced ? 1 : 1.03, opacity: 0.92, filter: "brightness(1.06)" }}
+      whileTap={{ scale: reduced ? 1 : 0.99 }}
+      transition={{ duration: 0.5, ease: luxuryEase }}
+    >
       <Button asChild variant="brand" className="h-auto px-7 py-3 text-[11px] font-bold">
         <Link to="/services">EXPLORE SERVICES</Link>
       </Button>

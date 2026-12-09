@@ -1,4 +1,4 @@
-import logo from "@/assets/arsific-logo-white.png.asset.json";
+import logo from "@/assets/arsific-white-text.svg.asset.json";
 
 export function Logo({
   className = "",
@@ -11,8 +11,8 @@ export function Logo({
     <img
       src={logo.url}
       alt="Arsific"
-      width={1507}
-      height={798}
+      width={1586}
+      height={877}
       className={`block w-auto ${heightClass} ${className}`}
     />
   );
