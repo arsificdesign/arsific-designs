@@ -45,7 +45,7 @@ export function OurServices() {
               </div>
               <div className="service-card-copy">
                 <h3 className="font-serif text-2xl text-cream">{c.title}</h3>
-                <p className="mt-1 text-base leading-relaxed text-khaki">{c.text}</p>
+                <p className="mt-1 text-base leading-relaxed text-chartreuse">{c.text}</p>
               </div>
             </Link>
           </motion.div>

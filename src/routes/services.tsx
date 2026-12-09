@@ -61,7 +61,7 @@ function Services() {
         <section key={s.id} id={s.id} className={`service-detail scroll-mt-[76px] ${s.bg}`}>
           <div className="service-detail-inner mx-auto text-center text-olive">
             <MaskedHeading lines={[s.title]} className="section-title" />
-            <p className="mx-auto mt-4 max-w-md text-base text-khaki">{s.subtitle}</p>
+            <p className="mx-auto mt-4 max-w-md text-base">{s.subtitle}</p>
             <Reveal className="service-tags flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px] font-medium text-olive-mid sm:gap-x-10">
               {s.tags.map((t, i) => (
                 <span key={t} className="flex items-center gap-4 sm:gap-10">

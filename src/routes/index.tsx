@@ -236,9 +236,9 @@ function Contact() {
 
   return (
     <section id="contact" className="contact-section scroll-mt-[76px] bg-olive px-6 text-center">
-        <MaskedHeading lines={["Design is better", "when it shines"]} className="contact-title text-khaki" />
+        <MaskedHeading lines={["Design is better", "when it shines"]} className="contact-title text-cream" />
       <Reveal delay={0.1}>
-        <p className="mt-6 text-base text-khaki">Let’s collaborate to bring your brand vision to life</p>
+        <p className="mt-6 text-base text-cream">Let’s collaborate to bring your brand vision to life</p>
         <form onSubmit={submit} noValidate className="mx-auto mt-6 flex max-w-sm flex-col items-center gap-3 sm:flex-row">
           <input
             aria-label="Share your thoughts"
