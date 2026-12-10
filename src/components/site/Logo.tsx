@@ -1,8 +1,8 @@
-import logo from "@/assets/arsific-white-text.svg.asset.json";
+import logo from "@/assets/arsific-white-text-bolder.svg.asset.json";
 
 export function Logo({
   className = "",
-  heightClass = "h-8 sm:h-10",
+  heightClass = "h-9 sm:h-11",
 }: {
   className?: string;
   heightClass?: string;

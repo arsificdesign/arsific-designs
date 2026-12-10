@@ -6,3 +6,6 @@
 - [x] Remove the welcome button's cursor-following motion and enlarge the hero title by 10px.
 - [x] Replace the raster header/footer logo with the supplied SVG.
 - [x] Verify the updates and explain the GitHub and gallery-image workflow.
+- [x] Use the supplied bolder vector logo at a slightly larger size in the header and footer.
+- [x] Fit the Websites card description into three lines without changing its wording.
+- [x] Verify logo rendering and service cards on desktop and mobile.
