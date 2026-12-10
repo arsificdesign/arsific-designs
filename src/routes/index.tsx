@@ -1,9 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { AnimatePresence, LayoutGroup, motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { X } from "lucide-react";
 import hero from "@/assets/hero_paint.jpg.asset.json";
 import portrait from "@/assets/about_portrait.png.asset.json";
+import { CurtainImage } from "@/components/site/CurtainImage";
 import { OurServices } from "@/components/site/OurServices";
 import { Reveal } from "@/components/site/Reveal";
 import { buildMailto } from "@/lib/mailto";
@@ -53,8 +54,11 @@ function Hero() {
   const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [0, 100]);
-  const scale = useTransform(scrollYProgress, [0, 1], reduced ? [1, 1] : [1, 1.06]);
+  const progress = useSpring(scrollYProgress, { stiffness: 110, damping: 30, restDelta: 0.001 });
+  const y = useTransform(progress, [0, 1], reduced ? ["0%", "0%"] : ["0%", "18%"]);
+  const scale = useTransform(progress, [0, 1], reduced ? [1, 1] : [1, 1.12]);
+  const titleY = useTransform(progress, [0, 1], reduced ? ["0%", "0%"] : ["0%", "-25%"]);
+  const opacity = useTransform(progress, [0, 0.8], reduced ? [1, 1] : [1, 0]);
 
   return (
     <section ref={ref} id="top" className="hero-section relative flex scroll-mt-[76px] items-center justify-center overflow-hidden bg-olive">
@@ -73,12 +77,20 @@ function Hero() {
         />
         
       </motion.div>
-      <div className="relative px-6 text-center">
-        <MaskedHeading as="h1" lines={["Arsific Designs"]} load className="hero-title text-primary-foreground" />
+      <motion.div style={{ y: titleY, opacity }} className="relative px-6 text-center">
+        <h1 aria-label="Arsific Designs" className="hero-title font-serif text-primary-foreground">
+          {"Arsific Designs".split(" ").map((word, wordIndex) => (
+            <span key={word} aria-hidden="true" className="inline-block whitespace-nowrap">
+              {word.split("").map((letter, index) => <span key={index} className="inline-block overflow-hidden pb-[0.16em] -mb-[0.16em] align-bottom">
+                <motion.span className="inline-block" initial={{ y: reduced ? 0 : "110%" }} animate={{ y: 0 }} transition={{ duration: reduced ? 0 : 1.05, delay: reduced ? 0 : 0.2 + (wordIndex * 7 + index) * 0.035, ease: luxuryEase }}>{letter}</motion.span>
+              </span>)}{wordIndex === 0 && <span className="inline-block w-[0.22em]" />}
+            </span>
+          ))}
+        </h1>
         <motion.div initial={{ opacity: reduced ? 1 : 0, y: reduced ? 0 : 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduced ? 0 : 0.65, duration: 0.8, ease: luxuryEase }}>
           <ExploreButton />
         </motion.div>
-      </div>
+      </motion.div>
     </section>
   );
 }
@@ -108,11 +120,9 @@ function About() {
   return (
     <section ref={ref} className="about-section bg-chartreuse">
       <div className="about-layout mx-auto grid items-center">
-        <Reveal className="about-portrait">
-          <motion.div style={{ y: portraitY }} className="aspect-[4/5] w-full overflow-hidden bg-background">
-            <img src={portrait.url} alt="Portrait of Aarush S Garg" loading="lazy" className="h-full w-full object-cover" />
-          </motion.div>
-        </Reveal>
+        <motion.div style={{ y: portraitY }} className="about-portrait">
+          <CurtainImage src={portrait.url} alt="Portrait of Aarush S Garg" className="aspect-[4/5] w-full bg-background" />
+        </motion.div>
         <motion.div style={{ y: textY }}>
           <MaskedHeading lines={["About Me"]} className="section-title text-olive" />
           <Reveal delay={0.12} className="about-copy space-y-4 text-base leading-relaxed text-olive">
@@ -142,7 +152,10 @@ function Gallery() {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     closeRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(null);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(null);
+      if (e.key === "Tab") { e.preventDefault(); closeRef.current?.focus(); }
+    };
     window.addEventListener("keydown", onKey);
     return () => {
       window.removeEventListener("keydown", onKey);
@@ -154,28 +167,33 @@ function Gallery() {
   return (
     <section id="gallery" className="gallery-section scroll-mt-[76px] bg-blush">
       <MaskedHeading lines={["The Gallery"]} className="section-title text-center text-olive" />
+      <LayoutGroup id="gallery">
       <div className="gallery-grid mx-auto grid grid-cols-2 sm:grid-cols-6" onPointerLeave={() => setHovered(null)}>
         {gallery.map((g, i) => (
           <motion.div
             key={g.label}
-            initial={{ opacity: reduced ? 1 : 0, y: reduced ? 0 : 22 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial="hidden"
+            whileInView="visible"
             viewport={editorialViewport}
-            transition={{ duration: reduced ? 0 : 0.85, delay: reduced ? 0 : i * 0.1, ease: luxuryEase }}
+            transition={{ duration: reduced ? 0 : 1.1, delay: reduced ? 0 : i * 0.08, ease: luxuryEase }}
             className={`relative min-h-0 min-w-0 ${g.area}`}
           >
+            <motion.div className="h-full w-full" variants={{ hidden: { clipPath: reduced ? "inset(0% 0% 0% 0%)" : "inset(100% 0% 0% 0%)" }, visible: { clipPath: "inset(0% 0% 0% 0%)" } }} transition={{ duration: reduced ? 0 : 1.1, delay: reduced ? 0 : i * 0.08, ease: luxuryEase }}>
             <MotionButton variant="tile" ref={(element) => { tileRefs.current[i] = element; }} type="button" onClick={() => setOpen(i)}
               onPointerEnter={(event) => { if (event.pointerType === "mouse") setHovered(i); }}
               animate={{ opacity: hovered !== null && hovered !== i ? 0.75 : 1 }}
               whileHover={{ scale: reduced ? 1 : 1.02 }}
               transition={{ duration: 0.6, ease: luxuryEase }}
               className="group relative h-full w-full overflow-hidden" aria-label={`Open ${g.label}`}>
+            <motion.div {...(!reduced ? { layoutId: `gallery-${i}` } : {})} className="h-full w-full" variants={{ hidden: { scale: reduced ? 1 : 1.18 }, visible: { scale: 1 } }} transition={{ duration: reduced ? 0 : 1.1, delay: reduced ? 0 : i * 0.08, ease: luxuryEase }}>
             {g.src ? (
               <img src={g.src} alt={g.label} loading="lazy" className="h-full w-full object-cover" />
             ) : (
               <span className="flex h-full w-full items-center justify-center font-serif text-lg text-grey-1">{g.label}</span>
             )}
+            </motion.div>
             </MotionButton>
+            </motion.div>
           </motion.div>
         ))}
       </div>
@@ -196,9 +214,7 @@ function Gallery() {
               <X className="h-5 w-5" />
             </Button>
             <motion.div
-              initial={{ scale: reduced ? 1 : 0.98, y: reduced ? 0 : 12 }}
-              animate={{ scale: 1, y: 0 }}
-              exit={{ opacity: 0 }}
+              {...(!reduced ? { layoutId: `gallery-${open}` } : {})}
               transition={{ duration: 0.6, ease: luxuryEase }}
               onClick={(e) => e.stopPropagation()}
               className="flex aspect-[4/3] w-full max-w-4xl items-center justify-center overflow-hidden bg-background"
@@ -212,6 +228,7 @@ function Gallery() {
           </motion.div>
         )}
       </AnimatePresence>
+      </LayoutGroup>
     </section>
   );
 }

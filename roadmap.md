@@ -1,4 +1,10 @@
 # Roadmap
+- [x] Add global Lenis momentum scrolling with reduced-motion support.
+- [x] Add kinetic hero lettering and spring-smoothed scroll depth without pointer tracking.
+- [x] Add portrait/gallery curtain wipes and shared-layout lightbox transitions.
+- [x] Add velocity-reactive marquee and interactive service card details.
+- [x] Add staggered Services labels, overlapping bands, and verify masked contact heading.
+- [x] Verify both pages, anchors, lightbox, and reduced motion on desktop/mobile.
 - [x] Apply uploaded Migra font and white-lettered supplied logo, retaining DM Sans paragraphs.
 - [x] Match reference spacing proportions on Home and Services.
 - [x] Replace site motion with masked reveals, scroll-linked parallax, refined card and button interactions.

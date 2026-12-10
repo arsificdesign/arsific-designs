@@ -1,3 +1,6 @@
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { editorialViewport, luxuryEase } from "@/lib/motion";
 import { createFileRoute } from "@tanstack/react-router";
 import { OurServices } from "@/components/site/OurServices";
 import { Reveal } from "@/components/site/Reveal";
@@ -57,27 +60,34 @@ function Services() {
   return (
     <main>
       <OurServices />
-      {sections.map((s) => (
-        <section key={s.id} id={s.id} className={`service-detail scroll-mt-[76px] ${s.bg}`}>
-          <div className="service-detail-inner mx-auto text-center text-olive">
-            <MaskedHeading lines={[s.title]} className="section-title" />
-            <p className="mx-auto mt-4 max-w-md text-base">{s.subtitle}</p>
-            <Reveal className="service-tags flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px] font-medium text-olive-mid sm:gap-x-10">
-              {s.tags.map((t, i) => (
-                <span key={t} className="flex items-center gap-4 sm:gap-10">
-                  {i > 0 && <span className="text-olive-muted">|</span>}
-                  {t}
-                </span>
-              ))}
-            </Reveal>
-            <Reveal delay={0.1} className="service-body space-y-5 text-left text-base leading-relaxed">
-              {s.body.map((p) => (
-                <p key={p.slice(0, 20)}>{p}</p>
-              ))}
-            </Reveal>
-          </div>
-        </section>
-      ))}
+      {sections.map((s) => <ServiceBand key={s.id} section={s} />)}
     </main>
+  );
+}
+
+function ServiceBand({ section: s }: { section: (typeof sections)[number] }) {
+  const ref = useRef<HTMLElement>(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const progress = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
+  const y = useTransform(progress, [0, 1], reduced ? [0, 0] : [0, -32]);
+  return (
+    <motion.section ref={ref} id={s.id} style={{ y }} className={`service-detail relative scroll-mt-[76px] ${reduced ? "" : "-mb-8 last:mb-0"} ${s.bg}`}>
+      <div className="service-detail-inner mx-auto text-center text-olive">
+        <MaskedHeading lines={[s.title]} className="section-title" />
+        <p className="mx-auto mt-4 max-w-md text-base">{s.subtitle}</p>
+        <motion.div initial="hidden" whileInView="visible" viewport={editorialViewport} className="service-tags flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px] font-medium text-olive-mid sm:gap-x-10">
+          {s.tags.map((tag, i) => (
+            <span key={tag} className="flex items-center gap-4 overflow-hidden sm:gap-10">
+              {i > 0 && <span aria-hidden="true" className="text-olive-muted">|</span>}
+              <motion.span variants={{ hidden: { x: reduced ? 0 : -24, opacity: reduced ? 1 : 0 }, visible: { x: 0, opacity: 1 } }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : i * 0.12, ease: luxuryEase }}>{tag}</motion.span>
+            </span>
+          ))}
+        </motion.div>
+        <Reveal delay={0.1} className="service-body space-y-5 text-left text-base leading-relaxed">
+          {s.body.map(p => <p key={p.slice(0, 20)}>{p}</p>)}
+        </Reveal>
+      </div>
+    </motion.section>
   );
 }

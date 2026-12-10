@@ -5,6 +5,8 @@ import printables from "@/assets/service_printables.png.asset.json";
 import websites from "@/assets/service_websites.png.asset.json";
 import { MaskedHeading } from "./MaskedHeading";
 import { luxuryEase, editorialViewport } from "@/lib/motion";
+import { ArrowUpRight } from "lucide-react";
+import { ServiceMarquee } from "./ServiceMarquee";
 
 const cards = [
   { title: "Digital", text: "Polish your brand with presentations, infographics and knowledge posts", img: digital.url, hash: "digital" },
@@ -27,6 +29,7 @@ export function OurServices() {
             viewport={editorialViewport}
             transition={{ duration: reduced ? 0 : 0.85, delay: reduced ? 0 : i * 0.12, ease: luxuryEase }}
             whileHover="hover"
+            whileFocus="hover"
           >
             <Link
               to="/services"
@@ -38,13 +41,18 @@ export function OurServices() {
                   src={c.img}
                   alt={`${c.title} design work`}
                   loading="lazy"
-                  variants={{ hover: { scale: reduced ? 1 : 1.05 } }}
-                  transition={{ duration: 0.6, ease: luxuryEase }}
+                  initial={{ scale: 1 }}
+                  variants={{ hover: { scale: reduced ? 1 : 1.07 } }}
+                  transition={{ duration: 0.7, ease: luxuryEase }}
                   className="h-full w-full object-cover"
                 />
               </div>
               <div className="service-card-copy">
-                <h3 className="font-serif text-2xl text-cream">{c.title}</h3>
+                <div className="flex items-center justify-between overflow-hidden">
+                  <h3 className="font-serif text-2xl text-cream">{c.title}</h3>
+                  <motion.span aria-hidden="true" initial={{ x: -12, opacity: 0 }} variants={{ hover: { x: 0, opacity: 1 } }} transition={{ duration: reduced ? 0 : 0.45, ease: luxuryEase }} className="text-chartreuse"><ArrowUpRight className="h-5 w-5" /></motion.span>
+                </div>
+                <motion.div aria-hidden="true" className="mt-2 h-px origin-left bg-chartreuse/60" initial={{ scaleX: 0 }} variants={{ hover: { scaleX: 1 } }} transition={{ duration: reduced ? 0 : 0.6, ease: luxuryEase }} />
                 <p className="mt-1 text-base leading-relaxed text-chartreuse">
                   {c.hash === "websites" ? (
                     <>
@@ -59,6 +67,7 @@ export function OurServices() {
           </motion.div>
         ))}
       </div>
+      <ServiceMarquee />
     </section>
   );
 }
