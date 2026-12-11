@@ -29,11 +29,12 @@ export function OurServices({ canvas = false }: { canvas?: boolean }) {
             transition={{ duration: reduced ? 0 : 0.85, delay: reduced ? 0 : i * 0.12, ease: luxuryEase }}
             whileHover="hover"
             whileFocus="hover"
+            className="h-full"
           >
             <Link
               to="/services"
               hash={c.hash}
-              className="block overflow-hidden bg-olive text-left"
+              className="flex h-full flex-col overflow-hidden bg-olive text-left"
             >
               <div className="aspect-square overflow-hidden">
                 <motion.img
@@ -46,13 +47,13 @@ export function OurServices({ canvas = false }: { canvas?: boolean }) {
                   className="h-full w-full object-cover"
                 />
               </div>
-              <div className="service-card-copy">
+              <div className="service-card-copy flex flex-1 flex-col">
                 <div className="flex items-center justify-between overflow-hidden">
                   <h3 className="font-serif text-2xl text-cream">{c.title}</h3>
                   <motion.span aria-hidden="true" initial={{ x: -12, opacity: 0 }} variants={{ hover: { x: 0, opacity: 1 } }} transition={{ duration: reduced ? 0 : 0.45, ease: luxuryEase }} className="text-chartreuse"><ArrowUpRight className="h-5 w-5" /></motion.span>
                 </div>
                 <motion.div aria-hidden="true" className="mt-2 h-px origin-left bg-chartreuse/60" initial={{ scaleX: 0 }} variants={{ hover: { scaleX: 1 } }} transition={{ duration: reduced ? 0 : 0.6, ease: luxuryEase }} />
-                <p className="mt-1 text-base leading-relaxed text-chartreuse">
+                <p className="mt-1 flex-1 text-base leading-relaxed text-chartreuse">
                   {c.hash === "websites" ? (
                     <>
                       <span className="block">Responsive informational</span>
