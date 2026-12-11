@@ -58,7 +58,7 @@ const sections = [
 
 function Services() {
   return (
-    <main>
+    <main className="bg-chartreuse">
       <OurServices />
       {sections.map((s) => <ServiceBand key={s.id} section={s} />)}
     </main>

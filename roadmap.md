@@ -15,3 +15,4 @@
 - [x] Use the supplied bolder vector logo at a slightly larger size in the header and footer.
 - [x] Fit the Websites card description into three lines without changing its wording.
 - [x] Verify logo rendering and service cards on desktop and mobile.
+- [x] Remove the white strip below Websites while preserving the Services scroll motion; verify desktop, mobile, and reduced motion.
