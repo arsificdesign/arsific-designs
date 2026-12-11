@@ -33,5 +33,5 @@ use the editor.
 - Brand colors are tokens in src/styles.css (olive, chartreuse, blush, cream, pale...); never hard-code hex in components.
 - Shared motion uses the motion utility, MaskedHeading, Reveal and CurtainImage under root MotionConfig; consistent timing and reduced-motion support apply across both pages.
 - SmoothScrolling owns one effect-created Lenis instance at the root, synchronizes route anchors, and pauses for body-locked dialogs; this avoids duplicate animation loops and scroll leaks.
-- ServiceMarquee uses motion values and scroll velocity rather than per-frame React state; this keeps continuous animation inexpensive.
 - Uploaded fonts and logos use CDN asset pointers; font-face references the uploaded font URL and display typography uses the serif token to keep binary files out of the repository.
+- Home's ScrollStory owns one sticky image and wrapper-scoped scroll transforms; its trailing space is covered by the following About band so the canvas stays pinned during the paper reveal, without affecting Services.

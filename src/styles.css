@@ -74,6 +74,7 @@
   --color-grey-1: var(--grey-1);
   --color-grey-2: var(--grey-2);
   --color-ember: var(--ember);
+  --shadow-canvas: var(--canvas-shadow);
   --font-serif: "Migra", Georgia, serif;
   --font-sans: "DM Sans", system-ui, sans-serif;
   --font-script: "Pinyon Script", cursive;
@@ -100,6 +101,7 @@
   --grey-1: oklch(0.7262 0 0);
   --grey-2: oklch(0.7731 0 0);
   --ember: oklch(0.6556 0.2216 33.2);
+  --canvas-shadow: 0 20px 25px -5px color-mix(in oklch, var(--olive) 20%, transparent), 0 8px 10px -6px color-mix(in oklch, var(--olive) 15%, transparent);
   --background: oklch(1 0 0);
   --foreground: oklch(0.129 0.042 264.695);
   --card: oklch(1 0 0);
@@ -206,6 +208,8 @@ body { font-family: var(--font-sans); }
 .hero-title { font-size: 138px; line-height: 1.08; }
 .section-title { font-size: 72px; line-height: 1.12; }
 .services-overview { padding-block: clamp(48px, 5.2vw, 80px) clamp(48px, 4.5vw, 72px); }
+.services-overview-canvas { width: 92%; max-width: 1280px; }
+.canvas-paper { position: relative; z-index: 20; margin-top: -100vh; }
 .service-grid { width: 79%; max-width: 1000px; gap: 6.3%; margin-top: clamp(32px, 4.5vw, 64px); }
 .service-card-copy { padding: 12px 20px 18px; min-height: 104px; }
 .about-section { padding-block: clamp(48px, 7vw, 96px); }

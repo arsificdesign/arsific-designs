@@ -6,7 +6,6 @@ import websites from "@/assets/service_websites.png.asset.json";
 import { MaskedHeading } from "./MaskedHeading";
 import { luxuryEase, editorialViewport } from "@/lib/motion";
 import { ArrowUpRight } from "lucide-react";
-import { ServiceMarquee } from "./ServiceMarquee";
 
 const cards = [
   { title: "Digital", text: "Polish your brand with presentations, infographics and knowledge posts", img: digital.url, hash: "digital" },
@@ -14,10 +13,10 @@ const cards = [
   { title: "Websites", text: "Responsive informational website design tailored to your brand", img: websites.url, hash: "websites" },
 ];
 
-export function OurServices() {
+export function OurServices({ canvas = false }: { canvas?: boolean }) {
   const reduced = useReducedMotion();
   return (
-    <section className="services-overview bg-cream text-center">
+    <section className={`services-overview text-center ${canvas ? "services-overview-canvas mx-auto rounded-2xl bg-cream/90 shadow-canvas backdrop-blur-md" : "bg-cream"}`}>
       <MaskedHeading lines={["Our Services"]} className="section-title text-olive" />
       <p className="mt-4 text-base text-olive">Art crafted with care, right down to the last pixel</p>
       <div className="service-grid mx-auto grid sm:grid-cols-3">
@@ -67,7 +66,6 @@ export function OurServices() {
           </motion.div>
         ))}
       </div>
-      <ServiceMarquee />
     </section>
   );
 }

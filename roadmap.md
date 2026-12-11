@@ -16,3 +16,6 @@
 - [x] Fit the Websites card description into three lines without changing its wording.
 - [x] Verify logo rendering and service cards on desktop and mobile.
 - [x] Remove the white strip below Websites while preserving the Services scroll motion; verify desktop, mobile, and reduced motion.
+- [x] Add the Home-only pinned canvas, scroll zoom/pan, frosted Services panel, and About paper cover without changing assets, colors, or deployment files.
+- [x] Verify the three story stages, pointer stability, reduced motion, and navigation on desktop/mobile.
+- [x] Remove the text marquee from both Home and Services.

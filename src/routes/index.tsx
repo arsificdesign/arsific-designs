@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { AnimatePresence, LayoutGroup, motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { AnimatePresence, LayoutGroup, motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { X } from "lucide-react";
+import { ArrowDown, X } from "lucide-react";
 import hero from "@/assets/hero_paint.jpg.asset.json";
 import portrait from "@/assets/about_portrait.png.asset.json";
 import { CurtainImage } from "@/components/site/CurtainImage";
@@ -11,6 +11,7 @@ import { buildMailto } from "@/lib/mailto";
 import { Button } from "@/components/ui/button";
 import { MaskedHeading } from "@/components/site/MaskedHeading";
 import { luxuryEase, editorialViewport } from "@/lib/motion";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 const MotionButton = motion.create(Button);
 
@@ -41,42 +42,48 @@ const gallery: { label: string; src?: string; area: string }[] = [
 function Index() {
   return (
     <main>
-      <Hero />
-      <OurServices />
-      <About />
-      <Gallery />
-      <Contact />
+      <ScrollStory />
+      <div className="canvas-paper">
+        <About />
+        <Gallery />
+        <Contact />
+      </div>
     </main>
   );
 }
 
-function Hero() {
+function ScrollStory() {
   const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const progress = useSpring(scrollYProgress, { stiffness: 110, damping: 30, restDelta: 0.001 });
-  const y = useTransform(progress, [0, 1], reduced ? ["0%", "0%"] : ["0%", "18%"]);
-  const scale = useTransform(progress, [0, 1], reduced ? [1, 1] : [1, 1.12]);
-  const titleY = useTransform(progress, [0, 1], reduced ? ["0%", "0%"] : ["0%", "-25%"]);
-  const opacity = useTransform(progress, [0, 0.8], reduced ? [1, 1] : [1, 0]);
+  const mobile = useIsMobile();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const scale = useTransform(scrollYProgress, [0, 0.45, 0.85, 1], reduced ? [1, 1, 1, 1] : mobile ? [1, 1.12, 1.12, 1.12] : [1.02, 1.25, 1.25, 1.25]);
+  const x = useTransform(scrollYProgress, [0, 0.45, 1], reduced || mobile ? ["0%", "0%", "0%"] : ["0%", "-4%", "-4%"]);
+  const y = useTransform(scrollYProgress, [0, 0.45, 1], reduced ? ["0%", "0%", "0%"] : mobile ? ["0%", "-2%", "-2%"] : ["0%", "-5%", "-5%"]);
 
   return (
-    <section ref={ref} id="top" className="hero-section relative flex scroll-mt-[76px] items-center justify-center overflow-hidden bg-olive">
-      <motion.div
-        className="absolute inset-0 origin-top"
-        style={{ y, scale }}
-      >
-        <motion.img
-          src={hero.url}
-          alt=""
-          fetchPriority="high"
-          initial={{ scale: reduced ? 1 : 1.12 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: reduced ? 0 : 1.4, ease: luxuryEase }}
-          className="h-full w-full max-w-none object-cover"
-        />
-        
-      </motion.div>
+    <section ref={ref} aria-label="Arsific design story" className="relative min-h-[200vh] bg-olive pb-[100vh]">
+      <div aria-hidden="true" className="sticky top-0 z-0 -mb-[100vh] h-screen w-full overflow-hidden">
+        <motion.img src={hero.url} alt="" fetchPriority="high" style={{ scale, x, y }} className="h-full w-full object-cover object-center" />
+      </div>
+      <div className="relative z-10">
+        <Hero progress={scrollYProgress} />
+        <div className="relative z-10 pb-12 sm:pb-20">
+          <OurServices canvas />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Hero({ progress }: { progress: MotionValue<number> }) {
+  const reduced = useReducedMotion();
+  const titleY = useTransform(progress, [0, 0.45], reduced ? [0, 0] : [0, -80]);
+  const opacity = useTransform(progress, [0, 0.4], reduced ? [1, 1] : [1, 0]);
+  const indicatorOpacity = useTransform(progress, [0, 0.12], reduced ? [1, 1] : [1, 0]);
+
+  return (
+    <section id="top" className="hero-section relative flex scroll-mt-[76px] items-center justify-center">
       <motion.div style={{ y: titleY, opacity }} className="relative px-6 text-center">
         <h1 aria-label="Arsific Designs" className="hero-title font-serif text-primary-foreground">
           {"Arsific Designs".split(" ").map((word, wordIndex) => (
@@ -90,6 +97,10 @@ function Hero() {
         <motion.div initial={{ opacity: reduced ? 1 : 0, y: reduced ? 0 : 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduced ? 0 : 0.65, duration: 0.8, ease: luxuryEase }}>
           <ExploreButton />
         </motion.div>
+      </motion.div>
+      <motion.div aria-hidden="true" style={{ opacity: indicatorOpacity }} className="absolute inset-x-0 bottom-7 flex flex-col items-center gap-2 text-cream">
+        <span className="text-[10px] font-medium">SCROLL TO EXPLORE</span>
+        <ArrowDown className="h-4 w-4" />
       </motion.div>
     </section>
   );
