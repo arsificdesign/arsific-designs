@@ -6,7 +6,7 @@ import { publicAsset } from "@/lib/public-asset";
 import { CurtainImage } from "@/components/site/CurtainImage";
 import { OurServices } from "@/components/site/OurServices";
 import { Reveal } from "@/components/site/Reveal";
-import { buildMailto } from "@/lib/mailto";
+import { buildGmailCompose } from "@/lib/mailto";
 import { Button } from "@/components/ui/button";
 import { MaskedHeading } from "@/components/site/MaskedHeading";
 import { luxuryEase, editorialViewport } from "@/lib/motion";
@@ -255,7 +255,7 @@ function Contact() {
       return;
     }
     setError(false);
-    window.location.href = buildMailto(msg);
+    window.open(buildGmailCompose(msg), "_blank", "noopener,noreferrer");
   };
 
   return (
