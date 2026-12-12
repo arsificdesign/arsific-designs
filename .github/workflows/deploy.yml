@@ -41,7 +41,7 @@ jobs:
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist/client
+          path: build/client
 
       - name: Deploy to GitHub Pages
         id: deployment
