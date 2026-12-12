@@ -19,3 +19,5 @@
 - [x] Add the Home-only pinned canvas, scroll zoom/pan, frosted Services panel, and About paper cover without changing assets, colors, or deployment files.
 - [x] Verify the three story stages, pointer stability, reduced motion, and navigation on desktop/mobile.
 - [x] Remove the text marquee from both Home and Services.
+- [x] Build static Home and Services pages with a GitHub-only /arsific-designs/ base and Pages deployment workflow.
+- [x] Move all existing site imagery and Migra into public/ with base-aware references; verify preview paths, routing, tests, and build.

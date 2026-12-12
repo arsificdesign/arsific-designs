@@ -1,4 +1,4 @@
-import logo from "@/assets/arsific-white-text-bolder.svg.asset.json";
+import { publicAsset } from "@/lib/public-asset";
 
 export function Logo({
   className = "",
@@ -9,7 +9,7 @@ export function Logo({
 }) {
   return (
     <img
-      src={logo.url}
+      src={publicAsset("images/arsific-white-text-bolder.svg")}
       alt="Arsific"
       width={1586}
       height={877}

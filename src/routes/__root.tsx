@@ -11,7 +11,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 import { MotionConfig } from "framer-motion";
 import { luxuryEase } from "@/lib/motion";
-import migra from "@/assets/migra-extralight.otf.asset.json";
+import { publicAsset } from "@/lib/public-asset";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -68,7 +68,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
             Try again
           </button>
           <a
-            href="/"
+            href={publicAsset("")}
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
             Go home
@@ -99,14 +99,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "icon", href: publicAsset("favicon.png"), type: "image/png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap",
       },
-      { rel: "preload", href: migra.url, as: "font", type: "font/otf", crossOrigin: "anonymous" },
+      { rel: "preload", href: publicAsset("fonts/migra-extralight.otf"), as: "font", type: "font/otf", crossOrigin: "anonymous" },
     ],
   }),
   shellComponent: RootShell,

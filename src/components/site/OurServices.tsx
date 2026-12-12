@@ -1,16 +1,14 @@
 import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
-import digital from "@/assets/service_digital.png.asset.json";
-import printables from "@/assets/service_printables.png.asset.json";
-import websites from "@/assets/service_websites.png.asset.json";
+import { publicAsset } from "@/lib/public-asset";
 import { MaskedHeading } from "./MaskedHeading";
 import { luxuryEase, editorialViewport } from "@/lib/motion";
 import { ArrowUpRight } from "lucide-react";
 
 const cards = [
-  { title: "Digital", text: "Polish your brand with presentations, infographics and knowledge posts", img: digital.url, hash: "digital" },
-  { title: "Printables", text: "Custom invites, flyers, and keepsakes designed to mark special moments", img: printables.url, hash: "printables" },
-  { title: "Websites", text: "Responsive informational website design tailored to your brand", img: websites.url, hash: "websites" },
+  { title: "Digital", text: "Polish your brand with presentations, infographics and knowledge posts", img: publicAsset("images/service_digital.png"), hash: "digital" },
+  { title: "Printables", text: "Custom invites, flyers, and keepsakes designed to mark special moments", img: publicAsset("images/service_printables.png"), hash: "printables" },
+  { title: "Websites", text: "Responsive informational website design tailored to your brand", img: publicAsset("images/service_websites.png"), hash: "websites" },
 ];
 
 export function OurServices({ canvas = false }: { canvas?: boolean }) {

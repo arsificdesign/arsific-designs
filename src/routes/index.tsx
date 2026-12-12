@@ -2,8 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowDown, X } from "lucide-react";
-import hero from "@/assets/hero_paint.jpg.asset.json";
-import portrait from "@/assets/about_portrait.png.asset.json";
+import { publicAsset } from "@/lib/public-asset";
 import { CurtainImage } from "@/components/site/CurtainImage";
 import { OurServices } from "@/components/site/OurServices";
 import { Reveal } from "@/components/site/Reveal";
@@ -64,7 +63,7 @@ function ScrollStory() {
   return (
     <section ref={ref} aria-label="Arsific design story" className="relative min-h-[200vh] bg-olive pb-[100vh]">
       <div aria-hidden="true" className="sticky top-0 z-0 -mb-[100vh] h-screen w-full overflow-hidden">
-        <motion.img src={hero.url} alt="" fetchPriority="high" style={{ scale, x, y }} className="h-full w-full object-cover object-center" />
+        <motion.img src={publicAsset("images/hero_paint.jpg")} alt="" fetchPriority="high" style={{ scale, x, y }} className="h-full w-full object-cover object-center" />
       </div>
       <div className="relative z-10">
         <Hero progress={scrollYProgress} />
@@ -132,7 +131,7 @@ function About() {
     <section ref={ref} className="about-section bg-chartreuse">
       <div className="about-layout mx-auto grid items-center">
         <motion.div style={{ y: portraitY }} className="about-portrait">
-          <CurtainImage src={portrait.url} alt="Portrait of Aarush S Garg" className="aspect-[4/5] w-full bg-background" />
+          <CurtainImage src={publicAsset("images/about_portrait.png")} alt="Portrait of Aarush S Garg" className="aspect-[4/5] w-full bg-background" />
         </motion.div>
         <motion.div style={{ y: textY }}>
           <MaskedHeading lines={["About Me"]} className="section-title text-olive" />
