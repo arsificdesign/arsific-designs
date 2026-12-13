@@ -23,3 +23,4 @@
 - [x] Move all existing site imagery and Migra into public/ with base-aware references; verify preview paths, routing, tests, and build.
 - [x] Expand the Gallery to eight tiles in the reference arrangement and add the contact section to the Services page.
 - [x] Narrow the Our Services description on phones, stack the category labels, and align the footer logo left with email above copyright.
+- [x] Turn the mobile navigation into a hamburger menu with a full-screen panel; verify anchor links and desktop nav.
