@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { editorialViewport, luxuryEase } from "@/lib/motion";
 import { createFileRoute } from "@tanstack/react-router";
+import { Contact } from "@/components/site/Contact";
 import { OurServices } from "@/components/site/OurServices";
 import { Reveal } from "@/components/site/Reveal";
 import { MaskedHeading } from "@/components/site/MaskedHeading";
@@ -60,26 +61,27 @@ function Services() {
   return (
     <main className="bg-chartreuse">
       <OurServices />
-      {sections.map((s) => <ServiceBand key={s.id} section={s} />)}
+      {sections.map((s, i) => <ServiceBand key={s.id} section={s} overlap={i < sections.length - 1} />)}
+      <Contact />
     </main>
   );
 }
 
-function ServiceBand({ section: s }: { section: (typeof sections)[number] }) {
+function ServiceBand({ section: s, overlap = false }: { section: (typeof sections)[number]; overlap?: boolean }) {
   const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const progress = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
   const y = useTransform(progress, [0, 1], reduced ? [0, 0] : [0, -32]);
   return (
-    <motion.section ref={ref} id={s.id} style={{ y }} className={`service-detail relative scroll-mt-[76px] ${reduced ? "" : "-mb-8 last:mb-0"} ${s.bg}`}>
+    <motion.section ref={ref} id={s.id} style={{ y }} className={`service-detail relative scroll-mt-[76px] ${reduced || !overlap ? "" : "-mb-8"} ${s.bg}`}>
       <div className="service-detail-inner mx-auto text-center text-olive">
         <MaskedHeading lines={[s.title]} className="section-title" />
         <p className="mx-auto mt-4 max-w-md text-base">{s.subtitle}</p>
-        <motion.div initial="hidden" whileInView="visible" viewport={editorialViewport} className="service-tags flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px] font-medium text-olive-mid sm:gap-x-10">
+        <motion.div initial="hidden" whileInView="visible" viewport={editorialViewport} className="service-tags flex flex-col items-center gap-y-2 text-[11px] font-medium text-olive-mid sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-10">
           {s.tags.map((tag, i) => (
             <span key={tag} className="flex items-center gap-4 overflow-hidden sm:gap-10">
-              {i > 0 && <span aria-hidden="true" className="text-olive-muted">|</span>}
+              {i > 0 && <span aria-hidden="true" className="hidden text-olive-muted sm:inline">|</span>}
               <motion.span variants={{ hidden: { x: reduced ? 0 : -24, opacity: reduced ? 1 : 0 }, visible: { x: 0, opacity: 1 } }} transition={{ duration: reduced ? 0 : 0.8, delay: reduced ? 0 : i * 0.12, ease: luxuryEase }}>{tag}</motion.span>
             </span>
           ))}

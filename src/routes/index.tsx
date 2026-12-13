@@ -1,12 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowDown, X } from "lucide-react";
 import { publicAsset } from "@/lib/public-asset";
+import { Contact } from "@/components/site/Contact";
 import { CurtainImage } from "@/components/site/CurtainImage";
 import { OurServices } from "@/components/site/OurServices";
 import { Reveal } from "@/components/site/Reveal";
-import { buildGmailCompose } from "@/lib/mailto";
 import { Button } from "@/components/ui/button";
 import { MaskedHeading } from "@/components/site/MaskedHeading";
 import { luxuryEase, editorialViewport } from "@/lib/motion";
@@ -30,12 +30,14 @@ export const Route = createFileRoute("/")({
 
 // Replace `src` with an image URL to fill a gallery tile.
 const gallery: { label: string; src?: string; area: string }[] = [
-  { label: "Gallery 1", area: "sm:col-start-1 sm:row-span-2" },
-  { label: "Gallery 2", area: "sm:col-start-2 sm:row-span-2" },
-  { label: "Gallery 3", area: "sm:col-span-2 sm:col-start-3 sm:row-start-1" },
-  { label: "Gallery 4", area: "sm:col-span-2 sm:col-start-5 sm:row-start-1" },
-  { label: "Gallery 5", area: "sm:col-start-3 sm:row-start-2" },
-  { label: "Gallery 6", area: "sm:col-span-3 sm:col-start-4 sm:row-start-2" },
+  { label: "Gallery 1", area: "g1" },
+  { label: "Gallery 2", area: "g2" },
+  { label: "Gallery 3", area: "g3" },
+  { label: "Gallery 4", area: "g4" },
+  { label: "Gallery 5", area: "g5" },
+  { label: "Gallery 6", area: "g6" },
+  { label: "Gallery 7", area: "g7" },
+  { label: "Gallery 8", area: "g8" },
 ];
 
 function Index() {
@@ -178,7 +180,7 @@ function Gallery() {
     <section id="gallery" className="gallery-section scroll-mt-[76px] bg-blush">
       <MaskedHeading lines={["The Gallery"]} className="section-title text-center text-olive" />
       <LayoutGroup id="gallery">
-      <div className="gallery-grid mx-auto grid grid-cols-2 sm:grid-cols-6" onPointerLeave={() => setHovered(null)}>
+      <div className="gallery-grid mx-auto grid grid-cols-2" onPointerLeave={() => setHovered(null)}>
         {gallery.map((g, i) => (
           <motion.div
             key={g.label}
@@ -239,49 +241,6 @@ function Gallery() {
         )}
       </AnimatePresence>
       </LayoutGroup>
-    </section>
-  );
-}
-
-function Contact() {
-  const [msg, setMsg] = useState("");
-  const [error, setError] = useState(false);
-  const reduced = useReducedMotion();
-
-  const submit = (e: FormEvent) => {
-    e.preventDefault();
-    if (!msg.trim()) {
-      setError(true);
-      return;
-    }
-    setError(false);
-    window.open(buildGmailCompose(msg), "_blank", "noopener,noreferrer");
-  };
-
-  return (
-    <section id="contact" className="contact-section scroll-mt-[76px] bg-olive px-6 text-center">
-        <MaskedHeading lines={["Design is better", "when it shines"]} className="contact-title text-cream" />
-      <Reveal delay={0.1}>
-        <p className="mt-6 text-base text-cream">Let’s collaborate to bring your brand vision to life</p>
-        <form onSubmit={submit} noValidate className="mx-auto mt-6 flex max-w-sm flex-col items-center gap-3 sm:flex-row">
-          <input
-            aria-label="Share your thoughts"
-            value={msg}
-            onChange={(e) => {
-              setMsg(e.target.value);
-              if (error) setError(false);
-            }}
-            placeholder="Share your thoughts"
-            className="w-full flex-1 rounded-full border border-grey-1/60 bg-transparent px-5 py-2 text-sm text-cream placeholder:text-grey-2 outline-hidden focus:border-chartreuse"
-          />
-          <MotionButton variant="brand" type="submit" whileHover={{ scale: reduced ? 1 : 1.03, opacity: 0.92 }} transition={{ duration: 0.5, ease: luxuryEase }} className="px-6 py-2 text-[11px] font-bold">
-            SUBMIT
-          </MotionButton>
-        </form>
-        <p aria-live="polite" className="mt-3 h-4 text-xs text-khaki">
-          {error ? "Please write a short message before submitting." : ""}
-        </p>
-      </Reveal>
     </section>
   );
 }

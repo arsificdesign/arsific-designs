@@ -36,3 +36,4 @@ use the editor.
 - Site images, logo and Migra font live under public/images and public/fonts; components resolve them through publicAsset so root previews and subfolder deployments share the same files.
 - GitHub Pages builds set GITHUB_PAGES=true for the /arsific-designs/ Vite base and prerender Home and Services into dist/client; Lovable builds retain the root base.
 - Home's ScrollStory owns one sticky image and wrapper-scoped scroll transforms; its trailing space is covered by the following About band so the canvas stays pinned during the paper reveal, without affecting Services.
+- The contact section is the shared Contact component in src/components/site, rendered at the end of both Home and Services, so the mailto/Gmail inquiry flow stays identical on both pages.

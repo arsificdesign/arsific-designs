@@ -16,7 +16,7 @@ export function OurServices({ canvas = false }: { canvas?: boolean }) {
   return (
     <section className={`services-overview text-center ${canvas ? "services-overview-canvas mx-auto rounded-2xl bg-cream/90 shadow-canvas backdrop-blur-md" : "bg-cream"}`}>
       <MaskedHeading lines={["Our Services"]} className="section-title text-olive" />
-      <p className="mt-4 text-base text-olive">Art crafted with care, right down to the last pixel</p>
+      <p className="mx-auto mt-4 max-w-[16rem] px-6 text-base text-olive sm:max-w-none sm:px-0">Art crafted with care, right down to the last pixel</p>
       <div className="service-grid mx-auto grid sm:grid-cols-3">
         {cards.map((c, i) => (
           <motion.div

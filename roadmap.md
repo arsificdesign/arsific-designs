@@ -21,3 +21,5 @@
 - [x] Remove the text marquee from both Home and Services.
 - [x] Build static Home and Services pages with a GitHub-only /arsific-designs/ base and Pages deployment workflow.
 - [x] Move all existing site imagery and Migra into public/ with base-aware references; verify preview paths, routing, tests, and build.
+- [x] Expand the Gallery to eight tiles in the reference arrangement and add the contact section to the Services page.
+- [x] Narrow the Our Services description on phones, stack the category labels, and align the footer logo left with email above copyright.
